@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Наши моменты, эмоции и воспоминания</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Cormorant+Garamond:wght@500;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f7f4f1;
+            color: #2b2623;
+            line-height: 1.6;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header.hero {
+            padding: 80px 0 50px;
+            background: radial-gradient(circle at top left, #ffe7d9 0, #f7f4f1 55%, #e7f0ff 100%);
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 720px;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+            font-size: 42px;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            max-width: 520px;
+            color: #5b5550;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        section.dates {
+            padding: 50px 0 40px;
+        }
+
+        .dates-title {
+            font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+            font-size: 30px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .dates-subtitle {
+            text-align: center;
+            font-size: 16px;
+            color: #6b645f;
+            margin-bottom: 32px;
+        }
+
+        .dates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .date-card {
+            background: #ffffff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+        }
+
+        .date-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.09);
+        }
+
+        .date-image-wrapper {
+            position: relative;
+            padding-top: 62%;
+            overflow: hidden;
+        }
+
+        .date-image-wrapper img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.04);
+            transition: transform 0.4s ease;
+        }
+
+        .date-card:hover .date-image-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .date-content {
+            padding: 16px 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .date-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .date-text {
+            font-size: 14px;
+            color: #5f5954;
+        }
+
+        .date-tag {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: #b59a7f;
+            margin-bottom: 4px;
+        }
+
+        .final-section {
+            padding: 40px 0 60px;
+            background: linear-gradient(135deg, #f9efe7 0, #f7f4f1 40%, #eaf4ff 100%);
+        }
+
+        .final-inner {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .final-text-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #a08671;
+            margin-bottom: 12px;
+        }
+
+        .final-question-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+            line-height: 1.3;
+            color: #2c2522;
+        }
+
+        footer {
+            padding: 20px 0 24px;
+            font-size: 12px;
+            color: #978d86;
+            text-align: center;
+        }
+
+        /* Галочки выполнения */
+        .check-container {
+            margin-top: 10px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .check-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            border: 2px solid #b59a7f;
+            background: none;
+            cursor: pointer;
+            transition: 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: transparent;
+        }
+
+        .check-btn.checked {
+            background: #8ac690;
+            border-color: #6daa68;
+            color: #fff;
+        }
+
+        .date-card.completed {
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            header.hero {
+                padding: 56px 0 34px;
+            }
+
+            .hero-title {
+                font-size: 30px;
+            }
+
+            .hero-subtitle {
+                font-size: 15px;
+            }
+
+            .dates-title {
+                font-size: 24px;
+            }
+
+            .final-question-text {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Наши моменты, эмоции и воспоминания</h1>
+                <p class="hero-subtitle">
+                    Выбери идеальное свидание под настроение - от тихих вечеров с письмами до ярких выездов за город. 
+                    Каждый вариант - маленькая история, большая мечта, эмоции и вдохновение. Дьявольская страсть или ангельская романтика?) - какое настроение брать с собой на вечер решаешь ты сам :)
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="dates">
+            <div class="container">
+                <h2 class="dates-title">Идеи свиданий для нас</h2>
+                <p class="dates-subtitle">
+                    Нежные, игривые, уютные и немного безумные - выбери тот формат, в котором чувства раскроются по-новому.
+                </p>
+
+            <div class="dates-grid">
+                <!-- Бильярд -->
+                <article class="date-card">
+                    <div class="date-image-wrapper">
+                        <img src="https://www.wikihow.com/images/thumb/d/d5/Be-a-Memorable-First-Date-Step-2-Version-4.jpg/v4-728px-Be-a-Memorable-First-Date-Step-2-Version-4.jpg" alt="Романтическое свидание за бильярдом">
+                    </div>
+                    <div class="date-content">
+                        <div class="date-tag">Игра и флирт</div>
+                        <h3 class="date-title">Бильярд</h3>
+                        <p class="date-text">
+                            Неспешная игра, мягкий свет и лёгкий азарт. Идеальный повод ненавязчиво подсказывать, 
+                            поправлять стойку и смеяться над забавными промахами.
+                        </p>
+                        <div class="check-container">
+                            <button class="check-btn"></button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Караоке -->
+                <article class="date-card">
+                    <div class="date-image-wrapper">
+                        <img src="https://media.istockphoto.com/id/1280687582/vector/%C3%B0%C3%B1%C3%B0%C3%B0-%C3%B1-%C3%B0%C3%B0%C3%B0%C2%BA%C3%B1%C3%B0%C3%B1%C3%B0%C3%B0%C3%B0%C3%B0.jpg?s=612x612&w=is&k=20&c=kRqREptE2V3Npn3uGCzeCbMWzX0Sk2y2YYIjYeQMxqw=" alt="Караоке свидание">
+                    </div>
+                    <div class="date-content">
+                        <div class="date-tag">Музыка и смех</div>
+                        <h3 class="date-title">Караоке</h3>
+                        <p class="date-text">
+                            Петь идеально не обязательно. Главное - вместе, громко и от души. 
+                            Любимые песни станут личным саундтреком этого вечера.
+                        </p>
+                        <div class="check-container">
+                            <button class="check-btn"></button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Вечер с роллами и фильмом -->
+                <article class="date-card">
+                    <div class="date-image-wrapper">
+                        <img src="https://sun9-73.userapi.com/s/v1/ig2/DbPLqthFJBwlqKVBOrrKi1ss2IDKsVoxKo-DUQoL6_tnHe2j2G8gUuPxH0foOhxC40Ehhi1ES8LXgoOagjDN1UWE.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,1920x1920&from=bu&cs=640x0" alt="Домашний вечер с роллами и фильмом">
+                    </div>
+                    <div class="date-content">
+                        <div class="date-tag">Домашний уют</div>
+                        <h3 class="date-title">Роллы и фильм</h3>
+                        <p class="date-text">
+                            Плед, роллы, любимый фильм и ты рядом. Пожалуй, лучший рецепт того, 
+                            чтобы весь мир на пару часов сузился до одной комнаты.
+                        </p>
+                        <div class="check-container">
+                            <button class="check-btn"></button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Вино и письма -->
+                <article class="date-card">
+                    <div class="date-image-wrapper">
+                        <img src="https://funny.klev.club/smeh/uploads/posts/2024-04/funny-klev-club-9yk9-p-smeshnoe-svidanie-v-kartinkakh-13.jpg" alt="Вино и письма друг другу">
+                    </div>
+                    <div class="date-content">
+                        <div class="date-tag">Чувства в словах</div>
+                        <h3 class="date-title">Вино и письма сердцем</h3>
+                        <p class="date-text">
+                            Тихий вечер при свече, бокал вина и письма - друг другу и в будущее. 
+                            Сохраним свои чувства на бумаге и договоримся прочитать общее письмо через 10 лет.
+                        </p>
+                        <div class="check-container">
+                            <button class="check-btn"></button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- СПА на двоих -->
+                <article class="date-card">
+                    <div class="date-image-wrapper">
+                        <img src="https://www.sil-beauty.ru/upload/iblock/340/spa_dlya_dvoikh.jpg" alt="СПА на двоих">
+                    </div>
+                    <div class="date-content">
+                        <div class="date-tag">Полное расслабление</div>
+                        <h3 class="date-title">СПА на двоих</h3>
+                        <p class="date-text">
+                            Тёплая вода, ароматные масла и полное отключение от суеты. 
+                            Когда рядом любимый человек, отдых становится вдвойне глубже и нежнее.
+                        </p>
+                        <div class="check-container">
+                            <button class="check-btn"></button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Тир -->
+                <article class="date-card">
+                    <div class="date-image-wrapper">
+                        <img src="https://i.vas3k.club/c00b33d86673f3cc764407c43f6e30a8bc6f1bcee6531e6e78c9738ecd3c447d.jpg" alt="Свидание в тире">
+                    </div>
+                    <div class="date-content">
+                        <div class="date-tag">Адреналин</div>
+                        <h3 class="date-title">Тир из пистолета</h3>
+                        <p class="date-text">
+                            Немного драйва и концентрации. Проверить меткость, поддержать друг друга и 
+                            почувствовать, как адреналин делает объятия после выстрелов ещё крепче.
+                        </p>
+                        <div class="check-container">
+                            <button class="check-btn"></button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Мюзикл -->
+                <article class="date-card">
+                    <div class="date-image-wrapper">
+                        <img src="https://broadway-moscow.ru/assets/imgs/news/myuzikly_mira/poyushchie_pod_dozhdyom.webp" alt="Поход на мюзикл">
+                    </div>
+                    <div class="date-content">
+                        <div class="date-tag">История на сцене</div>
+                        <h3 class="date-title">Мюзикл</h3>
+                        <p class="date-text">
+                            Музыка, голоса и свет, которые уносят в другой мир. 
+                            В антракте - наши взгляды, шёпот и обсуждение того, 
+                            какой персонаж похож на нас.
+                        </p>
+                        <div class="check-container">
+                            <button class="check-btn"></button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Гончарный мастер-класс -->
+                <article class="date-card">
+                    <div class="date-image-wrapper">
+                        <img src="https://static.tildacdn.com/tild6338-3762-4538-b433-326235366235/pHClrJyIWhc.jpg" alt="Гончарный мастер-класс для двоих">
+                    </div>
+                    <div class="date-content">
+                        <div class="date-tag">Тёплые руки</div>
+                        <h3 class="date-title">Гончарный мастер-класс</h3>
+                        <p class="date-text">
+                            Глина, тёплые руки и немного волшебства. 
+                            Создадим свою чашку, тарелку или вазу - вещь, которая ещё долго будет напоминать об этом дне.
+                        </p>
+                        <div class="check-container">
+                            <button class="check-btn"></button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Флоатинг -->
+                <article class="date-card">
+                    <div class="date-image-wrapper">
+                        <img src="https://static.tildacdn.com/tild3637-6336-4531-a633-333861376333/WhatsApp_Image_2025-.jpeg" alt="Флоатинг для двоих">
+                    </div>
+                    <div class="date-content">
+                        <div class="date-tag">Состояние невесомости</div>
+                        <h3 class="date-title">Флоатинг</h3>
+                        <p class="date-text">
+                            Почувствовать невесомость, полностью расслабиться и вернуться к миру, 
+                            где ждёт любимый человек. Особый формат свидания - для особого состояния внутри.
+                        </p>
+                        <div class="check-container">
+                            <button class="check-btn"></button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Глэмпинг -->
+                <article class="date-card">
+                    <div class="date-image-wrapper">
+                        <img src="https://glampinginfo.ru/wp-content/uploads/2024/09/chantrium.jpg" alt="Глэмпинг с чаном">
+                    </div>
+                    <div class="date-content">
+                        <div class="date-tag">Природа и комфорт</div>
+                        <h3 class="date-title">Глэмпинг и тёплый чан</h3>
+                        <p class="date-text">
+                            Звёздное небо, треск дров и горячий чан на свежем воздухе. 
+                            Когда за городом тихо, особенно ясно слышно, как стучатся два сердца.
+                        </p>
+                        <div class="check-container">
+                            <button class="check-btn"></button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Ночь в отеле -->
+                <article class="date-card">
+                    <div class="date-image-wrapper">
+                        <img src="https://media.istockphoto.com/id/1756553862/ru/%D1%84%D0%BE%D1%82%D0%BE/%D1%81%D0%BE%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9-%D0%BD%D0%BE%D0%BC%D0%B5%D1%80-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0-%D0%BB%D1%8E%D0%BA%D1%81-%D0%B2-%D0%BE%D1%82%D0%B5%D0%BB%D0%B5.jpg?s=612x612&w=0&k=20&c=Y9r3bA74MuBJSfD4gi1Hcv609oqiphSa5QZ0BVbdKJc=" alt="Ночь в отеле с бассейном">
+                    </div>
+                    <div class="date-content">
+                        <div class="date-tag">Небольшой побег</div>
+                        <h3 class="date-title">Ночь в отеле</h3>
+                        <p class="date-text">
+                            Уютный номер, мягкая постель, бассейн и неторопливый завтрак. 
+                            Маленькое путешествие, которое начинается с закрытой двери номера и взгляда только друг на друга.
+                        </p>
+                        <div class="check-container">
+                            <button class="check-btn"></button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="final-section">
+            <div class="container">
+                <div class="final-inner">
+                    <div class="final-text-label">Вопрос только к тебе</div>
+                    <p class="final-question-text">
+                        Что выберёшь ты для воплощения самых интересных фантазий?
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        yаши моменты, эмоции и воспоминания ·  истории любви — в каждом свидании<br>
+        С любовью, жена.
+        <div style="margin-top: 20px;">
+            <a href="https://t.me/darya_silver" target="_blank" 
+               style="display:inline-block; background:#b59a7f; color:#fff; padding:12px 22px; 
+                      border-radius:14px; font-size:14px; text-decoration:none; 
+                      letter-spacing:0.03em; transition:0.25s ease;">
+                лучшие моменты здесь, кликай
+            </a>
+        </div>
+    </footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('.date-card');
+
+    cards.forEach((card, index) => {
+        const btn = card.querySelector('.check-btn');
+        const key = 'date_done_' + index;
+        const saved = localStorage.getItem(key) === '1';
+
+        applyState(card, btn, saved);
+
+        btn.addEventListener('click', () => {
+            const newState = !btn.classList.contains('checked');
+            applyState(card, btn, newState);
+            localStorage.setItem(key, newState ? '1' : '0');
+        });
+    });
+});
+
+function applyState(card, btn, isChecked) {
+    btn.classList.toggle('checked', isChecked);
+    btn.textContent = isChecked ? '✔' : '';
+    card.classList.toggle('completed', isChecked);
+}
+</script>
+</body>
+</html>
